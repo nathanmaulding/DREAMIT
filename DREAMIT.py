@@ -1537,7 +1537,7 @@ def main(myCommandLine=None):
 
         branches = []
         # https://stackoverflow.com/questions/273192/how-can-i-safely-create-a-nested-directory
-        os.mkdir(myCommandLine.args.outdir)  # should make trajectory analysis folder
+        os.makedirs(myCommandLine.args.outdir, exist_ok=True)  # should make trajectory analysis folder
         path = myCommandLine.args.outdir + '/'
         for branch in data_dict_raw['branches']:
             os.mkdir(
